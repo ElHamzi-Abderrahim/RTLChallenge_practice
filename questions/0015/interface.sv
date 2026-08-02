@@ -6,6 +6,13 @@ module binary_to_gray_code #(
 
 );
 
-// your implementation here
+  assign gray_o[VEC_W-1] = bin_i[VEC_W-1] ;
+
+  genvar i ;
+  generate
+    for(i=0; i < VEC_W-1; i=i+1) begin
+      assign gray_o[i] = bin_i[i] ^ bin_i[i+1] ;
+    end
+  endgenerate
 
 endmodule
