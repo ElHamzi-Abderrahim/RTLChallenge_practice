@@ -5,6 +5,17 @@ module priority_arbiter #(
     output      wire[NUM_PORTS-1:0] gnt_o   // One-hot grant signal
 );
 
-// your implementation here
+  logic [NUM_PORTS-1:0] gnt_s;
+
+  assign gnt_o = gnt_s ;
+  assign gnt_s[0] = req_i[0] ;
+  
+  genvar i ;
+  
+  generate
+    for(i = 1 ; i<NUM_PORTS; i++) begin
+      assign gnt_s[i]  = req_i[i] & ~|gnt_s[i-1:0] ;
+    end  
+  endgenerate
 
 endmodule

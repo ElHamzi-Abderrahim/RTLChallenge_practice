@@ -6,6 +6,7 @@ module binary_to_one_hot#(
   output  wire[ONE_HOT_W-1:0] one_hot_o
 );
 
-// your implementation here
+  assign one_hot_o = 1'b1 << bin_i ;
+
 
 endmodule
